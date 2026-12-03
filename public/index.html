@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Messages</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- SIDEBAR / MOBILE INBOX -->
+    <aside class="sidebar" id="sidebar">
+      <div class="desktop-sidebar-top">
+        <span class="sidebar-brand">Channels</span>
+        <button class="icon-circle-btn" id="openAccountDesktopBtn" title="Account & Trusted Devices">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-inbox-top">
+        <button class="ios-text-btn" id="openAccountMobileBtn">Account</button>
+        <h1 class="ios-nav-title">Messages</h1>
+        <span class="mobile-spacer"></span>
+      </div>
+
+      <div class="search-wrapper">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search" />
+        </div>
+      </div>
+
+      <!-- Mobile Pinned Contacts -->
+      <div class="pinned-grid" id="pinnedGrid">
+        <a href="/supervised" class="pinned-item" data-slug="supervised">
+          <div class="pinned-avatar" style="background: #D8F3DC;">🛡️</div>
+          <span class="pinned-label">#supervised</span>
+        </a>
+        <a href="/unsupervised" class="pinned-item" data-slug="unsupervised">
+          <div class="pinned-avatar" style="background: #FFE5D9;">🚀</div>
+          <span class="pinned-label">#unsupervised</span>
+        </a>
+        <a href="/fs" class="pinned-item" data-slug="fs">
+          <div class="pinned-avatar" style="background: #E0AAFF;">🗽</div>
+          <span class="pinned-label">#free-speech</span>
+        </a>
+      </div>
+
+      <!-- Channel Contacts List -->
+      <nav class="contact-list" id="contactList">
+        <a href="/supervised" class="contact-row" data-slug="supervised">
+          <div class="contact-avatar" style="background: #D8F3DC;">
+            <span>🛡️</span>
+            <span class="bridge-indicator"></span>
+          </div>
+          <div class="contact-body">
+            <div class="contact-top-line">
+              <span class="contact-name">#supervised</span>
+              <span class="contact-time" id="time-supervised">Now <span class="chevron">›</span></span>
+            </div>
+            <div class="contact-preview" id="preview-supervised">
+              Bridge to #supervised on Discord
+            </div>
+          </div>
+        </a>
+
+        <a href="/unsupervised" class="contact-row" data-slug="unsupervised">
+          <div class="contact-avatar" style="background: #FFE5D9;">
+            <span>🚀</span>
+            <span class="bridge-indicator"></span>
+          </div>
+          <div class="contact-body">
+            <div class="contact-top-line">
+              <span class="contact-name">#unsupervised</span>
+              <span class="contact-time" id="time-unsupervised">Now <span class="chevron">›</span></span>
+            </div>
+            <div class="contact-preview" id="preview-unsupervised">
+              Bridge to #unsupervised on Discord
+            </div>
+          </div>
+        </a>
+
+        <a href="/fs" class="contact-row" data-slug="fs">
+          <div class="contact-avatar" style="background: #E0AAFF;">
+            <span>🗽</span>
+            <span class="bridge-indicator"></span>
+          </div>
+          <div class="contact-body">
+            <div class="contact-top-line">
+              <span class="contact-name">#free-speech</span>
+              <span class="contact-time" id="time-fs">Now <span class="chevron">›</span></span>
+            </div>
+            <div class="contact-preview" id="preview-fs">
+              Bridge to #free-speech on Discord
+            </div>
+          </div>
+        </a>
+      </nav>
+
+      <!-- Account Footer -->
+      <div class="sidebar-footer">
+        <div class="profile-summary">
+          <div class="profile-mini-pic" id="footerAvatar">?</div>
+          <div class="profile-texts">
+            <span id="footerUserText">Not signed in</span>
+            <small id="discordBridgeStatus" class="status-pill">● Checking Bridge...</small>
+          </div>
+        </div>
+        <button class="signout-btn hidden" id="signOutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT PANE -->
+    <main class="chat-pane" id="chatPane">
+      <header class="floating-header">
+        <div class="header-left">
+          <a href="/" class="glass-circle-btn mobile-only-flex" id="mobileBackBtn" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="header-center-stack">
+          <div class="header-contact-avatar" id="headerAvatar" style="background: #D8F3DC;">🛡️</div>
+          <div class="header-contact-pill" id="headerTitlePill">
+            <span id="headerTitleText">#supervised</span>
+            <span class="pill-chevron">›</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="glass-circle-btn" id="darkModeToggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <span id="darkModeIcon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="messages-scroll" id="messagesScroll">
+        <div class="thread-timestamp">
+          Supports **bold**, *italic*, ***bold italic*** • @user, #channel, @everyone, @here
+        </div>
+        <div class="messages-list" id="messagesList"></div>
+
+        <div class="typing-row hidden" id="typingRow">
+          <div class="sender-mini-avatar" style="background:#8B1E1E;">•</div>
+          <div class="typing-bubble">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="typing-name" id="typingName"></span>
+        </div>
+      </div>
+
+      <!-- "+" Attachment Menu Popover -->
+      <div class="attach-menu hidden" id="attachMenu">
+        <button type="button" class="attach-option" id="pickMediaBtn">
+          <span>🖼️</span>
+          <div>
+            <strong>Photo / Video</strong>
+            <small>Upload image or video</small>
+          </div>
+        </button>
+        <button type="button" class="attach-option" id="pickGifBtn">
+          <span>✨</span>
+          <div>
+            <strong>GIPHY GIF</strong>
+            <small>Search & send animated GIFs</small>
+          </div>
+        </button>
+        <button type="button" class="attach-option" id="pickFileBtn">
+          <span>📎</span>
+          <div>
+            <strong>File (3h Link)</strong>
+            <small>Temporary link expires in 3 hours</small>
+          </div>
+        </button>
+      </div>
+
+      <input type="file" id="mediaFileInput" accept="image/*,video/*" class="hidden" />
+      <input type="file" id="anyFileInput" class="hidden" />
+
+      <footer class="composer-bar">
+        <button type="button" class="plus-circle-btn" id="plusBtn" title="Attachments & GIFs">+</button>
+        <form class="message-input-pill" id="messageForm">
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Send Message"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="send-arrow-btn" id="sendBtn" aria-label="Send">↑</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- GIPHY PICKER MODAL -->
+  <div class="modal-overlay hidden" id="giphyModal">
+    <div class="modal-card wide">
+      <div class="modal-top-bar">
+        <h3>Search GIPHY</h3>
+        <button type="button" class="close-x" id="closeGiphyBtn">✕</button>
+      </div>
+      <form id="giphySearchForm" class="giphy-search-row">
+        <input type="text" id="giphyQueryInput" placeholder="Search GIFs..." />
+        <button type="submit">Search</button>
+      </form>
+      <p class="hint-text" id="giphyNote"></p>
+      <div class="giphy-grid" id="giphyGrid"></div>
+    </div>
+  </div>
+
+  <!-- UNIFIED ACCOUNT / LOGIN MODAL -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal-card">
+      <div class="modal-top-bar">
+        <h3>Chat Account</h3>
+        <button type="button" class="close-x hidden" id="closeAuthBtn">✕</button>
+      </div>
+
+      <p class="auth-subtitle" id="authSubtitle">
+        Enter your details below. If you already have an account or prior chat history, we'll sign you in automatically.
+      </p>
+
+      <form id="authForm">
+        <label class="field-label">Username</label>
+        <input type="text" id="usernameInput" placeholder="e.g. alex_dev" maxlength="24" required />
+
+        <label class="field-label">First Name</label>
+        <input type="text" id="firstNameInput" placeholder="e.g. Alex" maxlength="32" />
+
+        <label class="field-label">Password</label>
+        <input type="password" id="passwordInput" placeholder="Required for new accounts or sign-in" />
+
+        <label class="field-label">Email Address (Optional)</label>
+        <input type="email" id="emailInput" placeholder="you@example.com" />
+
+        <label class="toggle-row" for="emailEnabledToggle">
+          <span>Use Email for App & Discord Messages</span>
+          <input type="checkbox" id="emailEnabledToggle" />
+        </label>
+
+        <label class="field-label">Profile Picture (Optional)</label>
+        <div class="avatar-picker">
+          <div class="avatar-preview" id="avatarPreview">?</div>
+          <input type="file" id="avatarFileInput" accept="image/*" />
+        </div>
+
+        <div class="auth-error hidden" id="authError"></div>
+
+        <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Continue</button>
+      </form>
+
+      <div class="devices-section hidden" id="devicesSection">
+        <h4>Remembered Devices</h4>
+        <div id="devicesList" class="devices-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
